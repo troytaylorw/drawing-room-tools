@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing Room: letter studio and angle tool</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="w top">
+  <h1>Drawing Room</h1>
+  <p class="lead">Two sketches for the logo to play with. In the letter studio, every letter sits in its own room: click a room to try the next typeface. In the angle tool, the two words become the walls of a room.</p>
+</header>
+<nav aria-label="Tools"><div class="w"><a href="#studio">Letter studio</a><a href="#angle">Angle tool</a></div></nav>
+<main class="w">
+<section id="studio">
+  <div class="intro"><h2>Letter studio</h2><div><p>Click a room to move its letter to the next typeface (shift-click goes back). Lock the letters you like and shuffle the rest, or start from one of the sets. Your choices are remembered in this browser.</p></div></div>
+  <div class="tool" id="st">
+    <div>
+      <div class="stage" id="st-stage"><div id="st-art"></div><div class="hits" id="st-hits"></div></div>
+      <div class="bar">
+        <button id="st-prev" type="button">Previous typeface</button>
+        <p class="now" id="st-now" aria-live="polite"></p>
+        <button id="st-next" type="button">Next typeface</button>
+      </div>
+    </div>
+    <div class="panel">
+      <label class="fld" for="st-set">Start from a set<select id="st-set"></select></label>
+      <div class="btns">
+        <button id="st-shuffle" type="button">Shuffle</button>
+        <button id="st-lock" type="button" aria-pressed="false">Lock this letter</button>
+        <button id="st-unlock" type="button">Unlock all</button>
+      </div>
+      <fieldset class="seg"><legend>Typefaces to cycle through</legend><div>
+        <label><input type="radio" name="st-pool" id="st-pool-all" value="all" checked><span>All 59</span></label>
+        <label><input type="radio" name="st-pool" id="st-pool-old" value="old"><span>Old school</span></label>
+        <label><input type="radio" name="st-pool" id="st-pool-new" value="new"><span>Today</span></label>
+      </div></fieldset>
+      <fieldset class="seg"><legend>Letter size</legend><div>
+        <label><input type="radio" name="st-fit" id="st-fit-fill" value="fill"><span>Fill the room</span></label>
+        <label><input type="radio" name="st-fit" id="st-fit-cap" value="cap"><span>Same height</span></label>
+      </div></fieldset>
+      <fieldset class="seg"><legend>Walls</legend><div>
+        <label><input type="radio" name="st-walls" id="st-walls-bold" value="bold"><span>Bold</span></label>
+        <label><input type="radio" name="st-walls" id="st-walls-medium" value="medium"><span>Medium</span></label>
+        <label><input type="radio" name="st-walls" id="st-walls-fine" value="fine"><span>Fine</span></label>
+        <label><input type="radio" name="st-walls" id="st-walls-none" value="none"><span>None</span></label>
+      </div></fieldset>
+      <fieldset class="seg"><legend>The empty room</legend><div>
+        <label><input type="radio" name="st-empty" id="st-empty-none" value="none"><span>Empty</span></label>
+        <label><input type="radio" name="st-empty" id="st-empty-door" value="door"><span>Door</span></label>
+        <label><input type="radio" name="st-empty" id="st-empty-hatch" value="hatch"><span>Poché</span></label>
+        <label><input type="radio" name="st-empty" id="st-empty-dots" value="dots"><span>Graph paper</span></label>
+        <label><input type="radio" name="st-empty" id="st-empty-key" value="key"><span>Keyline</span></label>
+        <label><input type="radio" name="st-empty" id="st-empty-black" value="black"><span>Black</span></label>
+        <label><input type="radio" name="st-empty" id="st-empty-gray" value="gray"><span>Gray</span></label>
+      </div></fieldset>
+      <fieldset class="seg"><legend>Background</legend><div>
+        <label><input type="radio" name="st-bg" id="st-bg-cloth" value="cloth"><span>Cloth</span></label>
+        <label><input type="radio" name="st-bg" id="st-bg-paper" value="paper"><span>Paper</span></label>
+        <label><input type="radio" name="st-bg" id="st-bg-white" value="white"><span>White</span></label>
+        <label><input type="radio" name="st-bg" id="st-bg-ink" value="ink"><span>Black</span></label>
+      </div></fieldset>
+      <fieldset class="seg"><legend>Letters</legend><div>
+        <label><input type="radio" name="st-hand" id="st-hand-type" value="type" checked><span>Typeset</span></label>
+        <label><input type="radio" name="st-hand" id="st-hand-drawn" value="drawn"><span>Drawn by guests</span></label>
+      </div></fieldset>
+      <fieldset class="seg"><legend>The line under the logo</legend><div>
+        <label><input type="radio" name="st-tag" id="st-tag-off" value="off" checked><span>Without</span></label>
+        <label><input type="radio" name="st-tag" id="st-tag-on" value="on"><span>With</span></label>
+      </div></fieldset>
+      <div class="livemono"><div id="st-mono"></div><p class="small mut">The small icon takes your D and R, and the empty room you chose.</p></div>
+      <div class="btns">
+        
+        <button id="st-dl" type="button">Download SVG</button>
+        <button id="st-copy" type="button">Copy the list of typefaces</button>
+      </div>
+    </div>
+  </div>
+  <ol class="fontlist" id="st-list" aria-label="Typeface in each room"></ol>
+</section>
+<section id="angle">
+  <div class="intro"><h2>Angle tool</h2><div><p>Turn the room left or right, raise or lower your eye, and set the depth. Walls go away puts you inside a room, looking into its corner; corner comes forward puts you outside, at the corner of a building.</p></div></div>
+  <div class="tool" id="ang">
+    <div>
+      <div class="stage" id="a-art"></div>
+      <div class="bar">
+        <button id="a-prev" type="button">Previous typeface</button>
+        <label class="fld grow" for="a-font"><span hidden>Typeface</span><select id="a-font" aria-label="Typeface"></select></label>
+        <button id="a-next" type="button">Next typeface</button>
+      </div>
+    </div>
+    <div class="panel">
+      <label class="sl" for="a-turn">Turn the room<input type="range" id="a-turn" min="-1" max="1" step="0.01" value="0"><span class="ends"><span>Left</span><span>Right</span></span></label>
+      <label class="sl" for="a-eye">Eye level<input type="range" id="a-eye" min="-1" max="1" step="0.01" value="0"><span class="ends"><span>Below</span><span>Above</span></span></label>
+      <label class="sl" for="a-depth">Depth<input type="range" id="a-depth" min="0" max="1" step="0.01" value="0.5"><span class="ends"><span>Flat</span><span>Deep</span></span></label>
+      <label class="sl" for="a-gap">Space at the corner<input type="range" id="a-gap" min="0" max="1.2" step="0.01" value="0.18"><span class="ends"><span>Tight</span><span>Open</span></span></label>
+      <label class="sl" for="a-track">Letter spacing<input type="range" id="a-track" min="-0.06" max="0.25" step="0.005" value="0"><span class="ends"><span>Tight</span><span>Loose</span></span></label>
+      <fieldset class="seg"><legend>Corner</legend><div>
+        <label><input type="radio" name="a-mode" id="a-mode-in" value="in" checked><span>Walls go away</span></label>
+        <label><input type="radio" name="a-mode" id="a-mode-out" value="out"><span>Corner comes forward</span></label>
+      </div></fieldset>
+      <fieldset class="seg"><legend>Background</legend><div>
+        <label><input type="radio" name="a-color" id="a-color-red" value="red" checked><span>Red</span></label>
+        <label><input type="radio" name="a-color" id="a-color-cloth" value="cloth"><span>Cloth</span></label>
+        <label><input type="radio" name="a-color" id="a-color-paper" value="paper"><span>Paper</span></label>
+        <label><input type="radio" name="a-color" id="a-color-white" value="white"><span>White</span></label>
+        <label><input type="radio" name="a-color" id="a-color-ink" value="ink"><span>Black</span></label>
+      </div></fieldset>
+      <label class="chk" for="a-lines"><input type="checkbox" id="a-lines">Draw the lines of the room</label>
+      <label class="chk" for="a-stretch"><input type="checkbox" id="a-stretch">Stretch ROOM to the length of DRAWING</label>
+      <p class="read" id="a-read" aria-live="polite"></p>
+      <div class="btns">
+        <button id="a-reset" type="button">Reset the angle</button>
+        
+        <button id="a-dl" type="button">Download SVG</button>
+        <button id="a-copy" type="button">Copy the settings</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="w">Work in progress, for review only. Some typefaces shown are trial versions.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="letters.js"></script>
+<script src="drawing.js"></script>
+<script src="sets.js"></script>
+<script src="tools.js"></script>
+</body>
+</html>
