@@ -106,6 +106,7 @@ var DR2 = (function () {
       case "hatch": return grp(hatch(x, y, c, c / 11, ink, Math.max(w, c * 0.008)), null);
       case "dots": var s = "", k = c / 8; for (var a = k / 2; a < c; a += k) for (var b = k / 2; b < c; b += k) s += '<circle cx="' + n(x + a) + '" cy="' + n(y + b) + '" r="' + n(c * 0.011) + '"/>'; return grp(s, null, ' fill="' + ink + '"');
       case "x": return line(x + i, y + i, x + c - i, y + c - i, ink, w) + line(x + c - i, y + i, x + i, y + c - i, ink, w);
+      case "color": return rect(x, y, c, c, bg);
       case "door": // plan symbol: door hinged at the lower left, swung open into the room
         var hx = x + c * 0.16, hy = y + c, r = c * 0.66, t = Math.max(c * 0.028, wall);
         return rect(hx - t / 2, hy - r, t, r, ink) + '<path d="M' + n(hx) + ' ' + n(hy - r) + 'A' + n(r) + ' ' + n(r) + ' 0 0 1 ' + n(hx + r) + ' ' + n(hy) + '" fill="none" stroke="' + ink + '" stroke-width="' + n(Math.max(w * 0.8, c * 0.007)) + '"/>';
@@ -123,9 +124,12 @@ var DR2 = (function () {
     if (o.bg) s += rect(x, y, 4 * c, 3 * c, o.bg, ids && "Background");
     var ex = x + 3 * c, ey = y + c;
     if (o.hot != null) { var hc = cellOf(o.hot); s += rect(x + hc[0] * c, y + hc[1] * c, c, c, o.hotBg || ink, ids && "This_month"); }
-    s += grp(room(o.empty || "none", ex, ey, c, ink, o.bg, wall), ids && "Empty_room");
+    var dark = function (col, row) { return !!o.check && (col + row) % 2 === 0; };
+    if (o.check) { var K = ""; for (var rr = 0; rr < 3; rr++) for (var kk = 0; kk < 4; kk++) if (dark(kk, rr)) K += rect(x + kk * c, y + rr * c, c, c, ink); s += grp(K, ids && "Checkerboard"); }
+    var eInk = dark(3, 1) ? (o.bg || C.paper) : ink;
+    s += grp(o.empty === "color" ? rect(ex, ey, c, c, o.roomC || C.red) : room(o.empty || "none", ex, ey, c, eInk, o.bg, wall), ids && "Empty_room");
     for (var li = 0; li < 11; li++) {
-      var cc = cellOf(li), cx = x + cc[0] * c + c / 2, ch = WORD[li], fid = o.fonts[li], col = (o.hot === li) ? (o.hotInk || o.bg || C.paper) : (o.dim || ink);
+      var cc = cellOf(li), cx = x + cc[0] * c + c / 2, ch = WORD[li], fid = o.fonts[li], col = (o.hot === li || dark(cc[0], cc[1])) ? (o.hotInk || o.bg || C.paper) : (o.dim || ink);
       var nm = ids && ("Letter_" + (li + 1) + "_" + ch + "_" + F[fid].n.replace(/[^A-Za-z0-9]+/g, "_"));
       if (o.drawn && o.drawn[li]) { L += grp(drawnAt(fid, ch, cx, y + cc[1] * c + c / 2, c * 0.7, c * 0.68, col, li * 13 + 5, o.drawn[li]), nm); continue; }
       var p = o.fit === "cap" ? placeCap(fid, ch, cx, y + cc[1] * c + c * (0.5 + (o.capK || 0.56) / 2), c * (o.capK || 0.56), c * 0.8)
@@ -156,6 +160,7 @@ var DR2 = (function () {
     if (dark) s += rect(x, y + h, h, h, ink, ids && "Dark_room");
     if (st === "check") { /* the empty room is just empty */ }
     else if (st === "pink") s += rect(x + h, y, h, h, C.pink);
+    else if (st === "color") s += rect(x + h, y, h, h, o.roomC || C.red, ids && "Empty_room");
     else if (st !== "plan" && st !== "neg") s += grp(room(st, x + h, y, h, ink, bg, h * 0.02), ids && "Empty_room");
     var lc = st === "neg" ? bg : ink;
     s += pathAt(placeFit(o.D, "D", x + h / 2, y + h / 2, h * 0.76, h * 0.66), lc, ids && "D");

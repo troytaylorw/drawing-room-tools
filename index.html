@@ -16,7 +16,7 @@
 <nav aria-label="Tools"><div class="w"><a href="#studio">Letter studio</a><a href="#angle">Angle tool</a></div></nav>
 <main class="w">
 <section id="studio">
-  <div class="intro"><h2>Letter studio</h2><div><p>Click a room to move its letter to the next typeface (shift-click goes back). Lock the letters you like and shuffle the rest, or start from one of the sets. Your choices are remembered in this browser.</p></div></div>
+  <div class="intro"><h2>Letter studio</h2><div><p>Click a room to move its letter to the next typeface (shift-click goes back); click anywhere else to hide the red box. Lock the letters you like and shuffle the rest, or start from one of the sets. Your choices are remembered in this browser.</p></div></div>
   <div class="tool" id="st">
     <div>
       <div class="stage" id="st-stage"><div id="st-art"></div><div class="hits" id="st-hits"></div></div>
@@ -53,28 +53,26 @@
         <label><input type="radio" name="st-empty" id="st-empty-door" value="door"><span>Door</span></label>
         <label><input type="radio" name="st-empty" id="st-empty-hatch" value="hatch"><span>Poché</span></label>
         <label><input type="radio" name="st-empty" id="st-empty-dots" value="dots"><span>Graph paper</span></label>
-        <label><input type="radio" name="st-empty" id="st-empty-key" value="key"><span>Keyline</span></label>
-        <label><input type="radio" name="st-empty" id="st-empty-black" value="black"><span>Black</span></label>
-        <label><input type="radio" name="st-empty" id="st-empty-gray" value="gray"><span>Gray</span></label>
+        <label><input type="radio" name="st-empty" id="st-empty-color" value="color"><span>Color</span></label>
       </div></fieldset>
-      <fieldset class="seg"><legend>Background</legend><div>
-        <label><input type="radio" name="st-bg" id="st-bg-cloth" value="cloth"><span>Cloth</span></label>
-        <label><input type="radio" name="st-bg" id="st-bg-paper" value="paper"><span>Paper</span></label>
-        <label><input type="radio" name="st-bg" id="st-bg-white" value="white"><span>White</span></label>
-        <label><input type="radio" name="st-bg" id="st-bg-ink" value="ink"><span>Black</span></label>
-      </div></fieldset>
-      <fieldset class="seg"><legend>Letters</legend><div>
-        <label><input type="radio" name="st-hand" id="st-hand-type" value="type" checked><span>Typeset</span></label>
-        <label><input type="radio" name="st-hand" id="st-hand-drawn" value="drawn"><span>Drawn by guests</span></label>
-      </div></fieldset>
-      <fieldset class="seg"><legend>The line under the logo</legend><div>
-        <label><input type="radio" name="st-tag" id="st-tag-off" value="off" checked><span>Without</span></label>
-        <label><input type="radio" name="st-tag" id="st-tag-on" value="on"><span>With</span></label>
-      </div></fieldset>
+      <div class="colors" role="group" aria-label="Color of the empty room"><span class="lg">Color of the empty room</span><div class="crow">
+        <button type="button" class="chip" data-to="st-roomc" aria-expanded="false" aria-label="Choose any color"><i></i><span></span></button>
+        <button type="button" class="sw" data-to="st-roomc" data-c="#E4432B" aria-label="Red" title="Red" style="--c:#E4432B"></button><button type="button" class="sw" data-to="st-roomc" data-c="#F2B632" aria-label="Yellow" title="Yellow" style="--c:#F2B632"></button><button type="button" class="sw" data-to="st-roomc" data-c="#1F4C9E" aria-label="Blue" title="Blue" style="--c:#1F4C9E"></button><button type="button" class="sw" data-to="st-roomc" data-c="#BDB7AC" aria-label="Gray" title="Gray" style="--c:#BDB7AC"></button><button type="button" class="sw" data-to="st-roomc" data-c="#17140F" aria-label="Black" title="Black" style="--c:#17140F"></button>
+      </div></div>
+      <div class="colors" role="group" aria-label="Background"><span class="lg">Background</span><div class="crow">
+        <button type="button" class="chip" data-to="st-bgc" aria-expanded="false" aria-label="Choose any color"><i></i><span></span></button>
+        <button type="button" class="sw" data-to="st-bgc" data-c="#E3DED3" aria-label="Cloth" title="Cloth" style="--c:#E3DED3"></button><button type="button" class="sw" data-to="st-bgc" data-c="#FBF9F4" aria-label="Paper" title="Paper" style="--c:#FBF9F4"></button><button type="button" class="sw" data-to="st-bgc" data-c="#FFFFFF" aria-label="White" title="White" style="--c:#FFFFFF"></button><button type="button" class="sw" data-to="st-bgc" data-c="#E4432B" aria-label="Red" title="Red" style="--c:#E4432B"></button><button type="button" class="sw" data-to="st-bgc" data-c="#F2B632" aria-label="Yellow" title="Yellow" style="--c:#F2B632"></button><button type="button" class="sw" data-to="st-bgc" data-c="#1F4C9E" aria-label="Blue" title="Blue" style="--c:#1F4C9E"></button><button type="button" class="sw" data-to="st-bgc" data-c="#17140F" aria-label="Black" title="Black" style="--c:#17140F"></button>
+      </div></div>
+      <label class="chk" for="st-check"><input type="checkbox" id="st-check">Checkerboard: every other room takes the letter color</label>
+      <div class="colors" role="group" aria-label="Letters and walls"><span class="lg">Letters and walls</span><div class="crow">
+        <button type="button" class="chip" data-to="st-inkc" aria-expanded="false" aria-label="Choose any color"><i></i><span></span></button>
+        <button type="button" class="sw" data-to="st-inkc" data-c="#17140F" aria-label="Black" title="Black" style="--c:#17140F"></button><button type="button" class="sw" data-to="st-inkc" data-c="#FBF9F4" aria-label="Paper" title="Paper" style="--c:#FBF9F4"></button><button type="button" class="sw" data-to="st-inkc" data-c="#FFFFFF" aria-label="White" title="White" style="--c:#FFFFFF"></button><button type="button" class="sw" data-to="st-inkc" data-c="#E4432B" aria-label="Red" title="Red" style="--c:#E4432B"></button><button type="button" class="sw" data-to="st-inkc" data-c="#1F4C9E" aria-label="Blue" title="Blue" style="--c:#1F4C9E"></button>
+      </div></div>
       <div class="livemono"><div id="st-mono"></div><p class="small mut">The small icon takes your D and R, and the empty room you chose.</p></div>
       <div class="btns">
         
         <button id="st-dl" type="button">Download SVG</button>
+        <button id="st-start" type="button">Start over</button>
         <button id="st-copy" type="button">Copy the list of typefaces</button>
       </div>
     </div>
@@ -102,18 +100,20 @@
         <label><input type="radio" name="a-mode" id="a-mode-in" value="in" checked><span>Walls go away</span></label>
         <label><input type="radio" name="a-mode" id="a-mode-out" value="out"><span>Corner comes forward</span></label>
       </div></fieldset>
-      <fieldset class="seg"><legend>Background</legend><div>
-        <label><input type="radio" name="a-color" id="a-color-red" value="red" checked><span>Red</span></label>
-        <label><input type="radio" name="a-color" id="a-color-cloth" value="cloth"><span>Cloth</span></label>
-        <label><input type="radio" name="a-color" id="a-color-paper" value="paper"><span>Paper</span></label>
-        <label><input type="radio" name="a-color" id="a-color-white" value="white"><span>White</span></label>
-        <label><input type="radio" name="a-color" id="a-color-ink" value="ink"><span>Black</span></label>
-      </div></fieldset>
+      <div class="colors" role="group" aria-label="Background"><span class="lg">Background</span><div class="crow">
+        <button type="button" class="chip" data-to="a-bgc" aria-expanded="false" aria-label="Choose any color"><i></i><span></span></button>
+        <button type="button" class="sw" data-to="a-bgc" data-c="#E3DED3" aria-label="Cloth" title="Cloth" style="--c:#E3DED3"></button><button type="button" class="sw" data-to="a-bgc" data-c="#FBF9F4" aria-label="Paper" title="Paper" style="--c:#FBF9F4"></button><button type="button" class="sw" data-to="a-bgc" data-c="#FFFFFF" aria-label="White" title="White" style="--c:#FFFFFF"></button><button type="button" class="sw" data-to="a-bgc" data-c="#E4432B" aria-label="Red" title="Red" style="--c:#E4432B"></button><button type="button" class="sw" data-to="a-bgc" data-c="#F2B632" aria-label="Yellow" title="Yellow" style="--c:#F2B632"></button><button type="button" class="sw" data-to="a-bgc" data-c="#1F4C9E" aria-label="Blue" title="Blue" style="--c:#1F4C9E"></button><button type="button" class="sw" data-to="a-bgc" data-c="#17140F" aria-label="Black" title="Black" style="--c:#17140F"></button>
+      </div></div>
+      <div class="colors" role="group" aria-label="Letters"><span class="lg">Letters</span><div class="crow">
+        <button type="button" class="chip" data-to="a-inkc" aria-expanded="false" aria-label="Choose any color"><i></i><span></span></button>
+        <button type="button" class="sw" data-to="a-inkc" data-c="#17140F" aria-label="Black" title="Black" style="--c:#17140F"></button><button type="button" class="sw" data-to="a-inkc" data-c="#FBF9F4" aria-label="Paper" title="Paper" style="--c:#FBF9F4"></button><button type="button" class="sw" data-to="a-inkc" data-c="#FFFFFF" aria-label="White" title="White" style="--c:#FFFFFF"></button><button type="button" class="sw" data-to="a-inkc" data-c="#E4432B" aria-label="Red" title="Red" style="--c:#E4432B"></button><button type="button" class="sw" data-to="a-inkc" data-c="#1F4C9E" aria-label="Blue" title="Blue" style="--c:#1F4C9E"></button>
+      </div></div>
       <label class="chk" for="a-lines"><input type="checkbox" id="a-lines">Draw the lines of the room</label>
       <label class="chk" for="a-stretch"><input type="checkbox" id="a-stretch">Stretch ROOM to the length of DRAWING</label>
       <p class="read" id="a-read" aria-live="polite"></p>
       <div class="btns">
         <button id="a-reset" type="button">Reset the angle</button>
+        <button id="a-start" type="button">Start over</button>
         
         <button id="a-dl" type="button">Download SVG</button>
         <button id="a-copy" type="button">Copy the settings</button>
@@ -123,6 +123,17 @@
 </section>
 </main>
 <footer class="w">Work in progress, for review only. Some typefaces shown are trial versions.</footer>
+<div class="cpanel" id="cpanel" role="dialog" aria-label="Color" hidden>
+  <div class="sv" tabindex="0" role="slider" aria-label="Saturation and brightness" aria-valuetext=""><div class="svk"></div></div>
+  <div class="hue" tabindex="0" role="slider" aria-label="Hue" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><div class="huek"></div></div>
+  <div class="cfields">
+    <label>Hex<input class="cx" maxlength="7" spellcheck="false" autocomplete="off"></label>
+    <label>R<input class="cr" type="number" min="0" max="255" inputmode="numeric"></label>
+    <label>G<input class="cg" type="number" min="0" max="255" inputmode="numeric"></label>
+    <label>B<input class="cb" type="number" min="0" max="255" inputmode="numeric"></label>
+  </div>
+  <div class="cfoot"><span class="prev" title="Before and now"><i class="old"></i><i class="new"></i></span><button type="button" class="cdone">Done</button></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="letters.js"></script>
 <script src="drawing.js"></script>

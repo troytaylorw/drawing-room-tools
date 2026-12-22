@@ -109,3 +109,26 @@ footer{margin:80px 0 48px;padding-top:16px;border-top:1px solid var(--hair);font
 
 header.top{padding-top:36px}
 header.top p{margin-top:12px}
+/* color pickers */
+.colors .lg{display:block;font-size:15px;color:var(--mut);margin-bottom:6px}
+.crow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button.chip{display:flex;align-items:center;gap:8px;padding:0 14px 0 6px;border-color:var(--hair);font-size:15px}
+button.chip i{width:30px;height:30px;border-radius:50%;border:1px solid var(--hair);background:var(--c)}
+button.chip span{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+button.chip[aria-expanded=true]{border-color:var(--fg)}
+.cpanel{margin-top:10px;padding:14px;border:1px solid var(--hair);border-radius:12px;background:var(--bg);max-width:340px;display:grid;gap:14px}
+.cpanel[hidden]{display:none}
+.sv{position:relative;height:180px;border-radius:6px;background:linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff,rgba(255,255,255,0)),var(--h,red);cursor:crosshair;touch-action:none}
+.svk{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none}
+.hue{position:relative;height:16px;border-radius:8px;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);cursor:pointer;touch-action:none}
+.huek{position:absolute;top:-3px;width:10px;height:22px;margin-left:-5px;border:2px solid #fff;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none}
+.sv:focus-visible,.hue:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.cfields{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:8px}
+.cfields label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.cfields input{min-width:0;width:100%;height:36px;padding:0 8px;border:1px solid var(--hair);border-radius:6px;background:var(--bg);color:var(--fg);font-size:14px;box-sizing:border-box}
+.cfoot{display:flex;justify-content:space-between;align-items:center}
+.prev{display:flex;border:1px solid var(--hair);border-radius:6px;overflow:hidden}
+.prev i{display:block;width:40px;height:30px}
+button.sw{width:36px;height:36px;min-height:0;padding:0;border:1px solid var(--hair);border-radius:50%;background:var(--c)}
+button.sw:hover{background:var(--c);transform:scale(1.08)}
+button.sw[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:2px}
