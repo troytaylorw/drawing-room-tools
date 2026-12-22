@@ -37,8 +37,8 @@
   function shuffle() { const P = pool(), used = new Set(S.fonts.filter((_, i) => S.lock[i])); for (let li = 0; li < 11; li++) { if (S.lock[li]) continue; let pick, n = 0; do { pick = P[Math.floor(Math.random() * P.length)]; } while (used.has(pick) && ++n < 60); used.add(pick); S.fonts[li] = pick; } S.set = "custom"; }
   function studio(ids) {
     const c = 150, m = c * 0.35, W = 4 * c + 2 * m, H = 3 * c + 2 * m;
-    const b = DR2.rect(0, 0, W, H, S.bgC, ids && "Background") + DR2.grid({ x: m, y: m, c, fonts: S.fonts, fit: S.fit, ink: S.inkC, bg: S.bgC, wall: c * WALLK[S.walls], empty: S.empty, roomC: S.roomC, check: S.check, ids });
-    return { svg: DR2.svg(W, H, b, ids ? "" : "Drawing Room in twelve rooms"), W, H, c, m };
+    const b = DR2.rect(0, 0, W, H, S.bgC, ids && "Logo_Background") + DR2.grid({ noBg: true, x: m, y: m, c, fonts: S.fonts, fit: S.fit, ink: S.inkC, bg: S.bgC, wall: c * WALLK[S.walls], empty: S.empty, roomC: S.roomC, check: S.check, ids });
+    return { svg: DR2.svg(W, H, b, ids ? "" : "Drawing Room in twelve rooms"), body: b, W, H, c, m };
   }
   function drawStudio() {
     const r = studio(false), hits = $("#st-hits");
@@ -58,6 +58,13 @@
     $("#st-list").innerHTML = S.fonts.map((id, li) => `<li><button type="button" data-li="${li}"${li === S.sel ? ' class="on" aria-current="true"' : ""}><b>${DR2.WORD[li]}</b>${esc(FD[id].n)}${S.lock[li] ? " (locked)" : ""}</button></li>`).join("");
     $("#st-set").value = S.set;
     remember();
+  }
+  // The download: the logo and the small icon side by side in one SVG, each on its own background rectangle,
+  // so in Illustrator both rectangles can become artboards (Object > Artboards > Convert to Artboards).
+  function studioFile() {
+    const r = studio(true), I = 300, gap = 80, W = r.W + gap + I, H = Math.max(r.H, I);
+    const icon = DR2.mono({ s: I, style: MONOSTYLE[S.empty], D: S.fonts[0], R: S.fonts[7], bg: S.bgC, ink: S.inkC, roomC: S.roomC, ids: true }).replace(/ id="/g, ' id="Icon_');
+    return DR2.svg(W, H, `<g id="Logo">${r.body}</g><g id="Icon" transform="translate(${r.W + gap} 0)">${icon}</g>`, "");
   }
   const fontList = () => ["Drawing Room, twelve rooms"].concat(S.fonts.map((id, li) => `${DR2.WORD[li]}  ${FD[id].n}`), [`Letter size: ${S.fit === "fill" ? "fill the room" : "same height"}. Walls: ${S.walls}. Empty room: ${S.empty}${S.empty === "color" ? " " + S.roomC : ""}. Background: ${S.bgC}${S.check ? ", checkerboard" : ""}. Letters and walls: ${S.inkC}.`]).join("\n");
 
@@ -133,7 +140,7 @@
   $$(".sw").forEach(b => b.addEventListener("click", () => setColor(b.dataset.to, b.dataset.c)));
   $("#st-list").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.sel = +b.dataset.li; S.hi = true; drawStudio(); });
   $("#st-copy").addEventListener("click", () => copy(fontList(), "the list of typefaces"));
-  $("#st-dl").addEventListener("click", () => save(`Drawing-Room_Twelve-Rooms_${S.set === "custom" ? "Mix" : slug(FIGS.setById(S.set).name)}.svg`, XML + withDesc(studio(true).svg, fontList())));
+  $("#st-dl").addEventListener("click", () => save(`Drawing-Room_Twelve-Rooms_${S.set === "custom" ? "Mix" : slug(FIGS.setById(S.set).name)}.svg`, XML + withDesc(studioFile(), fontList() + "\nTwo pieces: the logo and the small icon (D and R). In Illustrator, select both background rectangles, then Object > Artboards > Convert to Artboards.")));
   ["turn", "eye", "depth", "gap", "track"].forEach(k => $("#a-" + k).addEventListener("input", e => { A[k] = +e.target.value; soon(); }));
   $$('input[name="a-mode"]').forEach(r => r.addEventListener("change", e => { A.mode = e.target.value; soon(); }));
   $("#a-lines").addEventListener("change", e => { A.lines = e.target.checked; soon(); });

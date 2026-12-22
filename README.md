@@ -22,6 +22,8 @@ Two tools for the Drawing Room logo: a letter studio (each letter in its own roo
 
 The **Actions** tab shows each update to the site: a green check means it's live, a red X means it didn't go through.
 
+If you changed `styles.css`, `sets.js` or `tools.js`, also raise the number after `?v=` for that file near the bottom of `index.html` (for example `?v=3` to `?v=4`), so browsers fetch the new version instead of a saved copy.
+
 ## Undoing a change
 Open the file and click **History**. Find the version you want, click the three dots, then **View file**. Copy its contents, edit the current file, paste them in, and commit.
 

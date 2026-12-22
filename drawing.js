@@ -121,7 +121,7 @@ var DR2 = (function () {
   // o: x,y,c, fonts[11], fit 'fill'|'cap', wall (px), ink, bg (null = none), empty style, ids, hot (letter index), drawn {li: style}, letters (override chars)
   function grid(o) {
     var x = o.x || 0, y = o.y || 0, c = o.c, ink = o.ink || C.ink, wall = o.wall == null ? c * 0.026 : o.wall, s = "", L = "", ids = o.ids;
-    if (o.bg) s += rect(x, y, 4 * c, 3 * c, o.bg, ids && "Background");
+    if (o.bg && !o.noBg) s += rect(x, y, 4 * c, 3 * c, o.bg, ids && "Background");
     var ex = x + 3 * c, ey = y + c;
     if (o.hot != null) { var hc = cellOf(o.hot); s += rect(x + hc[0] * c, y + hc[1] * c, c, c, o.hotBg || ink, ids && "This_month"); }
     var dark = function (col, row) { return !!o.check && (col + row) % 2 === 0; };
